@@ -1,6 +1,6 @@
 services:
   portfolio:
-    build: .
+    image: ghcr.io/emwook/portfolio-2026:latest
     restart: unless-stopped
     ports:
       - '3000:3000'
