@@ -5,6 +5,7 @@ import "./globals.css";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import PageTransition from "./components/PageTransition";
+import { ThemeProvider } from "./components/ThemesProvider";
 // import Footer from "./components/Footer";
 config.autoAddCss = false; 
 
@@ -29,11 +30,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <PageTransition>{children}</PageTransition>
+        <PageTransition><ThemeProvider>{children}</ThemeProvider></PageTransition>
         {/* <Footer/> */}
       </body>
     </html>

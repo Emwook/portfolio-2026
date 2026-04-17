@@ -1,5 +1,5 @@
 "use client";
-import HomeRedirect from "../components/HomeRedirect";
+// import HomeRedirect from "../components/HomeRedirect";
 import styles from "./Inconstruction.module.css";
 
 export default function Inconstruction() {
