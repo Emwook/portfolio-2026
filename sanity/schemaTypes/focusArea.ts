@@ -1,4 +1,4 @@
-import { defineField, defineType } from 'sanity'
+import { defineType, defineField } from 'sanity'
 
 export default defineType({
   name: 'focusArea',
@@ -9,20 +9,25 @@ export default defineType({
       name: 'title',
       title: 'Title',
       type: 'string',
-      validation: (rule) => rule.required(),
+      description: 'e.g., Physics-Informed AI'
     }),
     defineField({
       name: 'description',
       title: 'Description',
       type: 'text',
-      validation: (rule) => rule.required(),
+      description: 'Keep it to 2-3 sentences for better balance.'
     }),
     defineField({
       name: 'pinnedProjects',
-      title: 'Pinned Projects',
+      title: 'Featured Work',
       type: 'array',
-      of: [{ type: 'reference', to: [{ type: 'project' }] }], 
-      validation: (rule) => rule.max(3).warning('You should probably keep this to 3 or fewer projects for layout purposes.'),
+      of: [
+        {
+          type: 'reference',
+          to: [{ type: 'project' }] 
+        }
+      ],
+      validation: (Rule) => Rule.max(3).error('Keep it curated—max 3 projects.')
     }),
   ],
 })

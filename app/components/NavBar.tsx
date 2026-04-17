@@ -18,11 +18,13 @@ export default function Navbar() {
   return (
     <nav className="fixed top-0 w-full px-6 md:px-12 lg:px-24 flex justify-between items-center py-6 border-b border-black dark:border-white bg-white/80 dark:bg-black/80 backdrop-blur-md z-50">
       <div className="text-xl font-bold tracking-tighter uppercase">
-        Emilia Łukasiuk
+        <Link href="/" >
+          Emilia Łukasiuk
+        </Link>
       </div>
       <div className="flex items-center space-x-6 text-sm font-medium">
-        <Link href="#about" className="hover:underline underline-offset-4 decoration-2 hidden md:block">About</Link>
-        <Link href="#work" className="hover:underline underline-offset-4 decoration-2 hidden md:block">Work</Link>
+        <Link href="/about" className="hover:underline underline-offset-4 decoration-2 hidden md:block">About</Link>
+        <Link href="/projects" className="hover:underline underline-offset-4 decoration-2 hidden md:block">Projects</Link>
         <div className="flex items-center gap-4 min-w-[60px] justify-end">
           {!mounted ? (
             <div className="w-14 h-5" /> 

@@ -4,9 +4,8 @@ import "./globals.css";
 
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
-import PageTransition from "./components/PageTransition";
 import { ThemeProvider } from "./components/ThemesProvider";
-// import Footer from "./components/Footer";
+import SplashScreen from "./components/SplashScreen";
 config.autoAddCss = false; 
 
 const geistSans = Geist({
@@ -34,8 +33,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <PageTransition><ThemeProvider>{children}</ThemeProvider></PageTransition>
-        {/* <Footer/> */}
+        <ThemeProvider><SplashScreen>{children}</SplashScreen></ThemeProvider>
       </body>
     </html>
   );

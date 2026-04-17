@@ -1,5 +1,4 @@
 "use client";
-// import HomeRedirect from "../components/HomeRedirect";
 import styles from "./Inconstruction.module.css";
 
 export default function Inconstruction() {
@@ -32,9 +31,6 @@ export default function Inconstruction() {
               <p className="text-2xl font-black tracking-tight text-white hover:text-purple-100 transition-colors duration-300">
                 lukasiuk.emilia@gmail.com
               </p>
-              {/* <div className="mx-auto">
-              <HomeRedirect/>
-              </div> */}
             </div>
           </div>
         </div>

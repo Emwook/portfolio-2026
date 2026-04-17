@@ -1,4 +1,3 @@
-// sanity/schemaTypes/hero.ts
 import { defineField, defineType } from 'sanity'
 
 export default defineType({
