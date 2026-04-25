@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
+import { faPlay } from "@fortawesome/free-solid-svg-icons";
 
 interface Project {
   _id: string;
@@ -12,6 +13,7 @@ interface Project {
   tags: string[];
   accentColor: "blue" | "red" | "green" | "default";
   github?: string;
+  link?: string;
 }
 
 export default function ProjectsPage({ projects }: { projects: Project[] }) {
@@ -65,17 +67,32 @@ export default function ProjectsPage({ projects }: { projects: Project[] }) {
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className={`p-8 border-2 relative group transition-colors duration-500 ${getColorClasses(project.accentColor)}`}
             >
-              {project.github && (
-                <a 
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="absolute top-8 right-8 text-2xl md:text-3xl opacity-40 hover:opacity-100 transition-opacity duration-300"
-                  aria-label="View Source on GitHub"
-                >
-                  <FontAwesomeIcon icon={faGithub} />
-                </a>
-              )}
+              
+              <div className="absolute top-8 right-8 flex flex-col gap-4 items-center">
+                {project.link && (
+                  <a 
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-2xl md:text-3xl opacity-40 hover:opacity-100 transition-opacity duration-300"
+                    aria-label="View Live Demo"
+                  >
+                    <FontAwesomeIcon icon={faPlay} />
+                  </a>
+                )}
+
+                {project.github && (
+                  <a 
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-2xl md:text-3xl opacity-40 hover:opacity-100 transition-opacity duration-300"
+                    aria-label="View Source on GitHub"
+                  >
+                    <FontAwesomeIcon icon={faGithub} />
+                  </a>
+                )}
+              </div>
 
               <h2 className="text-4xl md:text-5xl font-bold lowercase mb-4 pr-12">
                 {project.title}

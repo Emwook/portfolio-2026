@@ -5,14 +5,14 @@ import ProjectsPage from "../components/ProjectsPage";
 import { client } from "@/sanity/lib/client";
 
 export default async function Page() {
-  const projects = await client.fetch(`*[_type == "project"]{
+  const projects = await client.fetch(`*[_type == "project"] | order(orderRank asc){
     _id,
     title,
     description,
     tags,
     accentColor,
     github,
-    link
+    link,
   }`) || [];
 
   return (
