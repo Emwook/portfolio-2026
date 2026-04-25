@@ -35,3 +35,6 @@ jobs:
           platforms: linux/arm64
           push: true
           tags: ghcr.io/emwook/portfolio-2026:latest
+          build-args: |
+            NEXT_PUBLIC_SANITY_PROJECT_ID=${{ secrets.NEXT_PUBLIC_SANITY_PROJECT_ID }}
+            NEXT_PUBLIC_SANITY_DATASET=${{ secrets.NEXT_PUBLIC_SANITY_DATASET }}
