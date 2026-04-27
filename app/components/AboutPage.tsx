@@ -1,9 +1,22 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
+
+interface Social {
+  name: string;
+  url: string;
+  icon: any; 
+}
 
 export default function AboutPage({ data }: { data: any }) {
   if (!data) return null;
+
+  const socials: Social[] = [
+    { name: "github", url: data.github || "#", icon: faGithub },
+    { name: "linkedin", url: data.linkedin || "#", icon: faLinkedin },
+  ];
 
   return (
     <main className="min-h-screen pt-32 pb-24 px-6 md:px-12 lg:px-24 max-w-[1400px] mx-auto">
@@ -56,6 +69,7 @@ export default function AboutPage({ data }: { data: any }) {
         </motion.div>
 
         <div className="md:col-span-12 grid grid-cols-1 md:grid-cols-3 gap-12 pt-20 mt-12 border-t border-foreground/10 items-end">
+          
           <div className="md:col-span-2">
             <span className="uppercase tracking-widest text-[10px] opacity-40 mb-6 block">Currently Exploring</span>
             <div className="flex flex-wrap gap-x-10 gap-y-2">
@@ -67,13 +81,30 @@ export default function AboutPage({ data }: { data: any }) {
             </div>
           </div>
 
-          <div className="flex flex-col md:items-end">
-            <span className="text-[10px] opacity-50 mb-2 lowercase tracking-widest">{data.ctaText}</span>
-            <a href={`mailto:${data.email}`} className="text-xl md:text-2xl font-bold underline underline-offset-4 hover:text-accent-blue transition-colors">
-              {data.email}
-            </a>
+          <div className="flex flex-col items-start md:items-end gap-6">
+            <div className="flex flex-col md:items-end">
+              <span className="text-[10px] opacity-50 mb-2 lowercase tracking-widest">{data.ctaText || "let's build something"}</span>
+              <a href={`mailto:${data.email}`} className="text-2xl md:text-3xl font-bold underline underline-offset-4 hover:text-foreground/70 transition-colors">
+                {data.email}
+              </a>
+            </div>
+
+            <div className="flex gap-6 items-center">
+              {socials.map((social) => (
+                <a 
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-sm uppercase tracking-widest opacity-60 hover:opacity-100 transition-opacity"
+                >
+                  <FontAwesomeIcon icon={social.icon} className="text-xl" />
+                  <span className="hidden md:inline">{social.name}</span>
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
+        </div>  
       </div>
     </main>
   );

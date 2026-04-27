@@ -23,5 +23,7 @@ export default defineType({
     }),
     defineField({ name: 'ctaText', title: 'Call to Action Text', type: 'string' }),
     defineField({ name: 'email', title: 'Contact Email', type: 'string' }),
+    defineField({ name: 'github', title: 'GitHub link', type: 'string' }),
+    defineField({ name: 'linkedin', title: 'Linkedin link', type: 'string' }),
   ],
 })

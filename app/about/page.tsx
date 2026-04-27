@@ -12,7 +12,9 @@ export default async function Page() {
     principles,
     currentInterests,
     ctaText,
-    email
+    email,
+    github,
+    linkedin
   }`);
 
   return( 
