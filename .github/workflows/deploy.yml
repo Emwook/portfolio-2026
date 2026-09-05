@@ -3,6 +3,8 @@ name: watchtowerito
 on:
   push:
     branches: [ "main" ]
+  repository_dispatch:
+    types: [ "sanity-publish" ]
 
 jobs:
   build:
